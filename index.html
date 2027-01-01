@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEXUS OS · Descarga Oficial APK Universal</title>
-  <!-- Favicon usando el archivo icono.webp -->
-  <link rel="icon" type="image/webp" href="icono.webp">
+  <!-- Favicon con respaldo PNG/JPG/SVG -->
+  <link rel="icon" type="image/png" href="icono.png">
   <style>
     :root {
       --bg-dark: #070a0f;
       --bg-card: #0f1522;
-      --bg-card-2: #141c2c;
       --bg-nav: #0b101b;
       --neon-green: #00ff9d;
       --neon-blue: #00c8ff;
@@ -41,7 +40,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= HEADER ================= */
+    /* HEADER */
     .header {
       position: sticky;
       top: 0;
@@ -88,7 +87,7 @@
       text-decoration: none;
     }
 
-    /* ================= HERO ================= */
+    /* HERO */
     .hero {
       padding: 32px 18px 28px;
       background: radial-gradient(circle at top right, rgba(0, 200, 255, 0.16), transparent 65%);
@@ -173,7 +172,7 @@
       cursor: pointer;
     }
 
-    /* ================= STATS ================= */
+    /* STATS */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -199,7 +198,7 @@
       color: var(--text-secondary);
     }
 
-    /* ================= SECCIONES ================= */
+    /* SECCIONES */
     .section {
       max-width: 980px;
       margin: 0 auto;
@@ -222,7 +221,7 @@
       font-weight: 900;
     }
 
-    /* ================= GALERÍA DE CAPTURAS REALES ================= */
+    /* GALERÍA DE CAPTURAS REALES */
     .screens-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -272,7 +271,7 @@
       margin-top: 2px;
     }
 
-    /* ================= VISTA PREVIA INTERACTIVA ================= */
+    /* VISTA PREVIA INTERACTIVA */
     .preview {
       background: var(--bg-card);
       border: 1px solid var(--border-dim);
@@ -324,6 +323,7 @@
       background: #06090f;
       aspect-ratio: 9 / 17;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
     }
     .pane-thumb img {
       width: 100%;
@@ -360,7 +360,7 @@
     .mini-card strong { display: block; color: #fff; margin-bottom: 2px; }
     .mini-card span { color: var(--neon-green); font-size: 0.72rem; }
 
-    /* ================= FEATURES ================= */
+    /* FEATURES */
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -381,7 +381,7 @@
     .feature h3 { font-size: 0.96rem; margin-bottom: 6px; }
     .feature p { font-size: 0.83rem; color: var(--text-secondary); }
 
-    /* ================= CREADOR ================= */
+    /* CREADOR */
     .creator-box {
       background: linear-gradient(135deg, #0e1726, #121a29);
       border: 1px solid rgba(0, 200, 255, 0.4);
@@ -492,7 +492,7 @@
       cursor: pointer;
     }
 
-    /* ================= DESCARGA ÚNICA UNIVERSAL ================= */
+    /* DESCARGA ÚNICA UNIVERSAL */
     .download-single-wrap {
       display: flex;
       justify-content: center;
@@ -615,7 +615,7 @@
       height: 1rem;
     }
 
-    /* ================= FOOTER ================= */
+    /* FOOTER */
     footer {
       text-align: center;
       padding: 22px 18px;
@@ -624,7 +624,7 @@
     }
     footer a { color: var(--neon-cyan); text-decoration: none; }
 
-    /* ================= BARRA INFERIOR ================= */
+    /* BARRA INFERIOR */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -654,7 +654,7 @@
     .nav-item .ico { width: 1.15rem; height: 1.15rem; }
     .nav-item.active, .nav-item:hover { color: var(--neon-cyan); }
 
-    /* ================= LIGHTBOX (Visor de capturas) ================= */
+    /* LIGHTBOX */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -723,14 +723,15 @@
 </head>
 <body>
 
-  <!-- ================= HEADER ================= -->
+  <!-- HEADER -->
   <header class="header">
     <a href="#" class="logo">
       <img
-        src="icono.webp"
+        src="icono.png"
         alt="Icono de NEXUS OS"
         class="app-icon-img"
-        onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23121722%22/%3E%3Cpolygon points=%2250,14 82,32 82,68 50,86 18,68 18,32%22 fill=%22none%22 stroke=%22%2300d4ff%22 stroke-width=%226%22/%3E%3Cpolygon points=%2240,34 68,50 40,66%22 fill=%22%2300e5ff%22/%3E%3C/svg%3E';"
+        data-fallbacks="icono.png,icono.jpg,icono.jpeg,icono.webp"
+        onerror="probarSiguienteFormato(this)"
       >
       NEXUS <span>OS</span>
     </a>
@@ -741,11 +742,17 @@
     </button>
   </header>
 
-  <!-- ================= HERO ================= -->
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-top">
       <div class="hero-icon-wrap">
-        <img src="icono.webp" alt="NEXUS OS Icono Grande" class="app-icon-img">
+        <img
+          src="icono.png"
+          alt="NEXUS OS Icono Grande"
+          class="app-icon-img"
+          data-fallbacks="icono.png,icono.jpg,icono.jpeg,icono.webp"
+          onerror="probarSiguienteFormato(this)"
+        >
       </div>
       <div>
         <span class="tag">APK UNIVERSAL · TODO EN UNA SOLA APLICACIÓN</span>
@@ -769,7 +776,7 @@
     </div>
   </section>
 
-  <!-- ================= STATS ================= -->
+  <!-- STATS -->
   <div class="stats">
     <div class="stat">
       <strong>HD Gratis</strong>
@@ -789,7 +796,7 @@
     </div>
   </div>
 
-  <!-- ================= CAPTURAS REALES DE LA APP (.webp) ================= -->
+  <!-- CAPTURAS REALES -->
   <section class="section" id="capturas">
     <div class="section-title">
       <svg class="ico" viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 14H3V5h18v12Z"/></svg>
@@ -798,9 +805,15 @@
 
     <div class="screens-grid">
       <!-- Captura 1: Inicio -->
-      <div class="phone-frame" onclick="abrirLightbox('captura-inicio.webp', 'Inicio · Películas, Series y Seguir viendo')">
+      <div class="phone-frame" onclick="abrirLightboxActual(this)">
         <div class="phone-screen">
-          <img src="captura-inicio.webp" alt="Captura de pantalla Inicio de NEXUS OS" loading="lazy">
+          <img
+            src="captura-inicio.png"
+            alt="Captura de pantalla Inicio de NEXUS OS"
+            loading="lazy"
+            data-fallbacks="captura-inicio.png,captura-inicio.jpg,captura-inicio.jpeg,captura-inicio.webp,captura1.png,captura1.jpg"
+            onerror="probarSiguienteFormato(this)"
+          >
         </div>
         <div class="phone-caption">
           Inicio · Películas y Series
@@ -809,9 +822,15 @@
       </div>
 
       <!-- Captura 2: IPTV -->
-      <div class="phone-frame" onclick="abrirLightbox('captura-iptv.webp', 'IPTV · TV del Mundo y Países')">
+      <div class="phone-frame" onclick="abrirLightboxActual(this)">
         <div class="phone-screen">
-          <img src="captura-iptv.webp" alt="Captura de pantalla IPTV de NEXUS OS" loading="lazy">
+          <img
+            src="captura-iptv.png"
+            alt="Captura de pantalla IPTV de NEXUS OS"
+            loading="lazy"
+            data-fallbacks="captura-iptv.png,captura-iptv.jpg,captura-iptv.jpeg,captura-iptv.webp,captura2.png,captura2.jpg"
+            onerror="probarSiguienteFormato(this)"
+          >
         </div>
         <div class="phone-caption">
           IPTV · TV del Mundo
@@ -820,9 +839,15 @@
       </div>
 
       <!-- Captura 3: Addons -->
-      <div class="phone-frame" onclick="abrirLightbox('captura-addons.webp', 'Addons y Extensiones · Stremio / Nuvio / Kodi')">
+      <div class="phone-frame" onclick="abrirLightboxActual(this)">
         <div class="phone-screen">
-          <img src="captura-addons.webp" alt="Captura de pantalla Addons de NEXUS OS" loading="lazy">
+          <img
+            src="captura-addons.png"
+            alt="Captura de pantalla Addons de NEXUS OS"
+            loading="lazy"
+            data-fallbacks="captura-addons.png,captura-addons.jpg,captura-addons.jpeg,captura-addons.webp,captura3.png,captura3.jpg"
+            onerror="probarSiguienteFormato(this)"
+          >
         </div>
         <div class="phone-caption">
           Addons y Extensiones
@@ -832,7 +857,7 @@
     </div>
   </section>
 
-  <!-- ================= VISTA PREVIA INTERACTIVA ================= -->
+  <!-- VISTA PREVIA INTERACTIVA -->
   <section class="section">
     <div class="section-title">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 7.5L4 5.5 12 2l8 3.5-8 4Zm0 3.5-8-4v6l8 4 8-4v-6l-8 4Z"/></svg>
@@ -849,7 +874,7 @@
       </div>
 
       <div class="pane-body">
-        <!-- Pane Inicio / Películas -->
+        <!-- Pane Inicio -->
         <div class="pane active" id="pane-inicio">
           <div class="pane-layout">
             <div>
@@ -867,8 +892,14 @@
                 <div class="mini-card"><strong>You Can See Everything</strong><span>★ 7.9 · 2026</span></div>
               </div>
             </div>
-            <div class="pane-thumb" onclick="abrirLightbox('captura-inicio.webp', 'Inicio · NEXUS OS')">
-              <img src="captura-inicio.webp" alt="Vista Inicio" loading="lazy">
+            <div class="pane-thumb" onclick="abrirLightboxActual(this)">
+              <img
+                src="captura-inicio.png"
+                alt="Vista Inicio"
+                loading="lazy"
+                data-fallbacks="captura-inicio.png,captura-inicio.jpg,captura-inicio.jpeg,captura-inicio.webp"
+                onerror="probarSiguienteFormato(this)"
+              >
             </div>
           </div>
         </div>
@@ -892,13 +923,19 @@
                 Canales de TV internacionales en vivo, deportes, modo offline y optimización automática para redes lentas (50-100 KB/s).
               </p>
             </div>
-            <div class="pane-thumb" onclick="abrirLightbox('captura-iptv.webp', 'IPTV · TV del Mundo')">
-              <img src="captura-iptv.webp" alt="Vista IPTV" loading="lazy">
+            <div class="pane-thumb" onclick="abrirLightboxActual(this)">
+              <img
+                src="captura-iptv.png"
+                alt="Vista IPTV"
+                loading="lazy"
+                data-fallbacks="captura-iptv.png,captura-iptv.jpg,captura-iptv.jpeg,captura-iptv.webp"
+                onerror="probarSiguienteFormato(this)"
+              >
             </div>
           </div>
         </div>
 
-        <!-- Pane Addons / Torrents -->
+        <!-- Pane Addons -->
         <div class="pane" id="pane-addons">
           <div class="pane-layout">
             <div>
@@ -919,8 +956,14 @@
                 Reproduce torrents mientras descargas o guárdalos offline. Instala addons por URL, verifica todos o busca repositorios de Kodi y Stremio.
               </p>
             </div>
-            <div class="pane-thumb" onclick="abrirLightbox('captura-addons.webp', 'Addons y Extensiones · NEXUS OS')">
-              <img src="captura-addons.webp" alt="Vista Addons" loading="lazy">
+            <div class="pane-thumb" onclick="abrirLightboxActual(this)">
+              <img
+                src="captura-addons.png"
+                alt="Vista Addons"
+                loading="lazy"
+                data-fallbacks="captura-addons.png,captura-addons.jpg,captura-addons.jpeg,captura-addons.webp"
+                onerror="probarSiguienteFormato(this)"
+              >
             </div>
           </div>
         </div>
@@ -943,12 +986,13 @@
                 <div class="mini-card"><strong>One Punch Man</strong><span>★ 8.3 · HD</span></div>
               </div>
             </div>
-            <div class="pane-thumb" onclick="abrirLightbox('captura-anime.webp', 'Anime · NEXUS OS')">
+            <div class="pane-thumb" onclick="abrirLightboxActual(this)">
               <img
-                src="captura-anime.webp"
+                src="captura-anime.png"
                 alt="Vista Anime"
                 loading="lazy"
-                onerror="this.onerror=null; this.src='captura-inicio.webp';"
+                data-fallbacks="captura-anime.png,captura-anime.jpg,captura-anime.jpeg,captura-anime.webp,captura-inicio.png,captura-inicio.jpg"
+                onerror="probarSiguienteFormato(this)"
               >
             </div>
           </div>
@@ -973,12 +1017,13 @@
                 <div class="mini-card"><strong>Eshref Tek</strong><span>★ 8.9 · 2026</span></div>
               </div>
             </div>
-            <div class="pane-thumb" onclick="abrirLightbox('captura-doramas.webp', 'Doramas · NEXUS OS')">
+            <div class="pane-thumb" onclick="abrirLightboxActual(this)">
               <img
-                src="captura-doramas.webp"
+                src="captura-doramas.png"
                 alt="Vista Doramas"
                 loading="lazy"
-                onerror="this.onerror=null; this.src='captura-inicio.webp';"
+                data-fallbacks="captura-doramas.png,captura-doramas.jpg,captura-doramas.jpeg,captura-doramas.webp,captura-inicio.png,captura-inicio.jpg"
+                onerror="probarSiguienteFormato(this)"
               >
             </div>
           </div>
@@ -987,7 +1032,7 @@
     </div>
   </section>
 
-  <!-- ================= DETALLES Y FUNCIONES ================= -->
+  <!-- DETALLES Y FUNCIONES -->
   <section class="section">
     <div class="section-title">
       <svg class="ico" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2Z"/></svg>
@@ -1038,7 +1083,7 @@
     </div>
   </section>
 
-  <!-- ================= CREADOR ================= -->
+  <!-- CREADOR -->
   <section class="section" id="creador">
     <div class="section-title">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5Z"/></svg>
@@ -1047,14 +1092,14 @@
 
     <div class="creator-box">
       <div class="creator-head">
-        <!-- Foto real del creador: creador.webp -->
         <a href="https://www.youtube.com/@InoelNexus?sub_confirmation=1" class="creator-avatar" title="Ver canal de YouTube de Inoel Nexus">
           <img
             id="creatorAvatarImg"
-            src="creador.webp"
+            src="creador.png"
             alt="Creador de NEXUS OS · Inoel Nexus"
             loading="eager"
-            onerror="cargarSiguienteAvatar(this)"
+            data-fallbacks="creador.png,creador.jpg,creador.jpeg,creador.webp,https://unavatar.io/youtube/@InoelNexus?fallback=false,https://unavatar.io/youtube/InoelNexus?fallback=false"
+            onerror="probarSiguienteFormato(this)"
           >
           <svg id="creatorAvatarFallback" class="avatar-fallback" viewBox="0 0 24 24">
             <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5Z"/>
@@ -1109,7 +1154,7 @@
     </div>
   </section>
 
-  <!-- ================= DESCARGA ÚNICA UNIVERSAL ================= -->
+  <!-- DESCARGA ÚNICA UNIVERSAL -->
   <section class="section" id="descargar">
     <div class="section-title">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18l-5.4-5.6L8 11l4 4V3Zm-7 16h14v2H5v-2Z"/></svg>
@@ -1118,7 +1163,13 @@
 
     <div class="download-single-wrap">
       <div class="download-card-universal">
-        <img src="icono.webp" alt="Icono NEXUS OS" class="app-icon-lg">
+        <img
+          src="icono.png"
+          alt="Icono NEXUS OS"
+          class="app-icon-lg"
+          data-fallbacks="icono.png,icono.jpg,icono.jpeg,icono.webp"
+          onerror="probarSiguienteFormato(this)"
+        >
 
         <h3>NEXUS OS · APK Universal</h3>
         <p>
@@ -1136,7 +1187,6 @@
       </div>
     </div>
 
-    <!-- Compatibilidad Universal -->
     <div class="compat-box">
       <div class="compat-header">
         <svg class="ico" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
@@ -1176,13 +1226,13 @@
     </p>
   </section>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- FOOTER -->
   <footer>
     <p><strong>NEXUS OS</strong> · Creado por <a href="https://www.youtube.com/@InoelNexus?sub_confirmation=1">Inoel Nexus (@InoelNexus)</a></p>
     <p style="margin-top:6px;">APK Universal para móvil táctil, Android TV, TV Box, 32/64 bits y emuladores · Fines educativos y tecnológicos. © 2026</p>
   </footer>
 
-  <!-- ================= NAV INFERIOR ================= -->
+  <!-- NAV INFERIOR -->
   <nav class="bottom-nav">
     <a href="#" class="nav-item active">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3Z"/></svg>
@@ -1206,7 +1256,7 @@
     </a>
   </nav>
 
-  <!-- ================= LIGHTBOX ================= -->
+  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" onclick="cerrarLightbox(event)">
     <div class="lightbox-inner" onclick="event.stopPropagation()">
       <button class="lightbox-close" onclick="cerrarLightbox()" type="button">✕</button>
@@ -1216,26 +1266,44 @@
   </div>
 
   <script>
-    // Respaldo de foto del creador: primero creador.webp, luego YouTube y por último SVG
-    var avatarIntentos = [
-      'creador.webp',
-      'https://unavatar.io/youtube/@InoelNexus?fallback=false',
-      'https://unavatar.io/youtube/InoelNexus?fallback=false'
-    ];
-    var avatarIdx = 0;
+    // Sistema inteligente: prueba .png, luego .jpg, .jpeg, .webp y al final SVG si no existe
+    var svgRespaldo = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23121722%22/%3E%3Cpolygon points=%2250,14 82,32 82,68 50,86 18,68 18,32%22 fill=%22none%22 stroke=%22%2300d4ff%22 stroke-width=%226%22/%3E%3Cpolygon points=%2240,34 68,50 40,66%22 fill=%22%2300e5ff%22/%3E%3C/svg%3E';
 
-    function cargarSiguienteAvatar(img) {
-      avatarIdx++;
-      if (avatarIdx < avatarIntentos.length) {
-        img.src = avatarIntentos[avatarIdx];
+    function probarSiguienteFormato(img) {
+      // Guarda la lista de rutas en data-fallbacks
+      if (!img.dataset.lista) {
+        img.dataset.lista = img.dataset.fallbacks || '';
+      }
+      var lista = img.dataset.lista.split(',').filter(Boolean);
+      var actual = img.getAttribute('src');
+      var idx = lista.indexOf(actual);
+
+      if (idx === -1) {
+        // Buscar si el src actual es el primero
+        if (lista[0] && actual !== lista[0]) {
+          img.src = lista[0];
+          return;
+        }
+        img.src = lista[0] || '';
+        idx = 0;
+      }
+
+      if (idx + 1 < lista.length) {
+        img.src = lista[idx + 1];
       } else {
-        img.style.display = 'none';
-        var fb = document.getElementById('creatorAvatarFallback');
-        if (fb) fb.style.display = 'block';
+        // Si es el avatar del creador, ocultar y mostrar SVG
+        if (img.id === 'creatorAvatarImg') {
+          img.style.display = 'none';
+          var fb = document.getElementById('creatorAvatarFallback');
+          if (fb) fb.style.display = 'block';
+        } else {
+          img.onerror = null;
+          img.src = svgRespaldo;
+        }
       }
     }
 
-    // Pestañas de vista previa
+    // Pestañas
     function cambiarTab(id, btn) {
       var tabs = document.querySelectorAll('.tab-btn');
       for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
@@ -1247,19 +1315,19 @@
       if (target) target.classList.add('active');
     }
 
-    // Ir al creador
     function irAlCreador() {
       var sec = document.getElementById('creador');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    // Lightbox para ver las capturas reales en grande
-    function abrirLightbox(src, titulo) {
+    // Lightbox inteligente: usa la imagen que logró cargarse
+    function abrirLightboxActual(container) {
+      var img = container.querySelector('img');
+      if (!img || !img.src) return;
+      var caption = container.querySelector('.phone-caption') ? container.querySelector('.phone-caption').childNodes[0].textContent.trim() : 'NEXUS OS';
       var lb = document.getElementById('lightbox');
-      var img = document.getElementById('lightboxImg');
-      var t = document.getElementById('lightboxTitle');
-      img.src = src;
-      t.textContent = titulo || '';
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxTitle').textContent = caption;
       lb.classList.add('show');
     }
 
