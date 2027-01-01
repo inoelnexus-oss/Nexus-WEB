@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS OS · Descarga Oficial APK Universal</title>
+  <!-- Favicon usando el archivo icono.webp -->
+  <link rel="icon" type="image/webp" href="icono.webp">
+  <style>
+    :root {
+      --bg-dark: #070a0f;
+      --bg-card: #0f1522;
+      --bg-card-2: #141c2c;
+      --bg-nav: #0b101b;
+      --neon-green: #00ff9d;
+      --neon-blue: #00c8ff;
+      --neon-cyan: #38f6ff;
+      --text-primary: #eef4fc;
+      --text-secondary: #8b98b0;
+      --border-dim: #1c273a;
+      --border-glow: rgba(0, 200, 255, 0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 86px;
+      overflow-x: hidden;
+    }
+
+    .ico {
+      width: 1.15em;
+      height: 1.15em;
+      display: inline-block;
+      vertical-align: middle;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ================= HEADER ================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(11, 16, 27, 0.96);
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.8px;
+    }
+    .logo span { color: var(--neon-cyan); }
+    .app-icon-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 0 14px rgba(0, 200, 255, 0.4);
+      background: #101724;
+    }
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 200, 255, 0.12);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 200, 255, 0.35);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 32px 18px 28px;
+      background: radial-gradient(circle at top right, rgba(0, 200, 255, 0.16), transparent 65%);
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .hero-icon-wrap {
+      width: 90px;
+      height: 90px;
+      padding: 5px;
+      border-radius: 22px;
+      background: #101724;
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 0 30px rgba(0, 200, 255, 0.3);
+      flex-shrink: 0;
+    }
+    .hero-icon-wrap .app-icon-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(0, 255, 157, 0.12);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 1.9rem;
+      line-height: 1.15;
+      font-weight: 900;
+    }
+    .hero h1 span { color: var(--neon-cyan); }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      max-width: 650px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--neon-green);
+      color: #000;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 13px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 255, 157, 0.4);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 30px;
+      border: 1px solid var(--border-dim);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* ================= STATS ================= */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 16px 18px;
+      background: #090d16;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      color: var(--neon-cyan);
+      font-size: 1rem;
+    }
+    .stat span {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= SECCIONES ================= */
+    .section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-title .ico {
+      color: var(--neon-blue);
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+    .section-title h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    /* ================= GALERÍA DE CAPTURAS REALES ================= */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .phone-frame {
+      background: linear-gradient(160deg, #161f30, #0c111b);
+      border: 1px solid var(--border-dim);
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .phone-frame:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-cyan);
+    }
+    .phone-screen {
+      background: #06090f;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      aspect-ratio: 9 / 18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .phone-caption {
+      padding: 10px 6px 4px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #dbeafe;
+    }
+    .phone-caption span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* ================= VISTA PREVIA INTERACTIVA ================= */
+    .preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px;
+      background: #0a0f1a;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      background: rgba(0, 200, 255, 0.15);
+      color: var(--neon-cyan);
+      border-color: rgba(0, 200, 255, 0.45);
+    }
+    .pane-body { padding: 18px; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .pane-layout {
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 18px;
+      align-items: center;
+    }
+    .pane h3 { font-size: 1.02rem; margin-bottom: 10px; color: #fff; }
+    .pane-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-glow);
+      background: #06090f;
+      aspect-ratio: 9 / 17;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    .pane-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      background: #172033;
+      border: 1px solid #26354e;
+      color: #cfe3ff;
+      font-size: 0.76rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 10px;
+    }
+    .mini-card {
+      background: #151d2d;
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.8rem;
+    }
+    .mini-card strong { display: block; color: #fff; margin-bottom: 2px; }
+    .mini-card span { color: var(--neon-green); font-size: 0.72rem; }
+
+    /* ================= FEATURES ================= */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .feature {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .feature .ico {
+      color: var(--neon-cyan);
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .feature h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .feature p { font-size: 0.83rem; color: var(--text-secondary); }
+
+    /* ================= CREADOR ================= */
+    .creator-box {
+      background: linear-gradient(135deg, #0e1726, #121a29);
+      border: 1px solid rgba(0, 200, 255, 0.4);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .creator-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .creator-avatar {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      border-radius: 20px;
+      background: #fff;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .creator-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .creator-avatar .avatar-fallback {
+      width: 36px;
+      height: 36px;
+      color: var(--neon-cyan);
+      display: none;
+    }
+    .creator-avatar .yt-mini-badge {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ff0033;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #121a29;
+      pointer-events: none;
+    }
+    .creator-avatar .yt-mini-badge .ico { width: 12px; height: 12px; }
+
+    .creator-head h3 { font-size: 1.25rem; }
+    .creator-head .handle { color: var(--neon-cyan); font-size: 0.88rem; font-weight: 700; }
+    .creator-head .sub { color: var(--text-secondary); font-size: 0.8rem; }
+    .creator-bio {
+      font-size: 0.89rem;
+      color: #c5d1e6;
+      margin-bottom: 16px;
+    }
+    .creator-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .info-item {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+    }
+    .info-item strong { display: block; color: #fff; font-size: 0.85rem; margin-bottom: 2px; }
+    .creator-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-yt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ff0033;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 12px 22px;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 0, 51, 0.45);
+      cursor: pointer;
+    }
+    .btn-yt-alt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 0, 51, 0.12);
+      color: #ff4d6d;
+      border: 1px solid rgba(255, 0, 51, 0.35);
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 11px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* ================= DESCARGA ÚNICA UNIVERSAL ================= */
+    .download-single-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .download-card-universal {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(145deg, #111a28, #0d121d);
+      border: 1px solid rgba(0, 255, 157, 0.45);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(0, 255, 157, 0.12);
+    }
+    .download-card-universal .app-icon-lg {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      display: block;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 0 24px rgba(0, 200, 255, 0.45);
+    }
+    .download-card-universal h3 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .download-card-universal p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .btn-dl-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 330px;
+      background: var(--neon-green);
+      color: #000;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 15px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(0, 255, 157, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-dl-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(0, 255, 157, 0.75);
+    }
+    .download-note {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    /* Compatibilidad Universal */
+    .compat-box {
+      background: linear-gradient(135deg, #0d1a18, #111622);
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+    .compat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .compat-header .ico {
+      color: var(--neon-green);
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+    .compat-header h3 {
+      font-size: 1rem;
+      color: #fff;
+      font-weight: 800;
+    }
+    .compat-badge {
+      margin-left: auto;
+      background: rgba(0, 255, 157, 0.15);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 157, 0.4);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .compat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .compat-item {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d7e6f5;
+    }
+    .compat-item .ico {
+      color: var(--neon-green);
+      width: 1rem;
+      height: 1rem;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 22px 18px;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+    }
+    footer a { color: var(--neon-cyan); text-decoration: none; }
+
+    /* ================= BARRA INFERIOR ================= */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-around;
+      background: rgba(11, 16, 27, 0.98);
+      border-top: 1px solid var(--border-dim);
+      padding: 8px 0 10px;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .nav-item .ico { width: 1.15rem; height: 1.15rem; }
+    .nav-item.active, .nav-item:hover { color: var(--neon-cyan); }
+
+    /* ================= LIGHTBOX (Visor de capturas) ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(3, 6, 12, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+      background: #0c121e;
+      border: 1px solid var(--neon-cyan);
+      border-radius: 20px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 200, 255, 0.35);
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+      background: #000;
+    }
+    .lightbox-title {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ff0033;
+      color: #fff;
+      border: 2px solid #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .pane-layout { grid-template-columns: 1fr; }
+      .pane-thumb { max-width: 200px; margin: 0 auto; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.6rem; }
+      .hero-top { flex-direction: column; align-items: flex-start; }
+      .compat-badge { margin-left: 0; }
+      .compat-header { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <a href="#" class="logo">
+      <img
+        src="icono.webp"
+        alt="Icono de NEXUS OS"
+        class="app-icon-img"
+        onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23121722%22/%3E%3Cpolygon points=%2250,14 82,32 82,68 50,86 18,68 18,32%22 fill=%22none%22 stroke=%22%2300d4ff%22 stroke-width=%226%22/%3E%3Cpolygon points=%2240,34 68,50 40,66%22 fill=%22%2300e5ff%22/%3E%3C/svg%3E';"
+      >
+      NEXUS <span>OS</span>
+    </a>
+
+    <button class="header-btn" onclick="irAlCreador()" type="button">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5Z"/></svg>
+      Creador
+    </button>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="hero-icon-wrap">
+        <img src="icono.webp" alt="NEXUS OS Icono Grande" class="app-icon-img">
+      </div>
+      <div>
+        <span class="tag">APK UNIVERSAL · TODO EN UNA SOLA APLICACIÓN</span>
+        <h1>Anime, Doramas, Películas y Torrents <span>en HD Gratis y 4K VIP</span></h1>
+      </div>
+    </div>
+
+    <p>
+      NEXUS OS reúne anime, mangas, doramas, películas, series, torrents P2P, IPTV mundial y deportes en un solo lugar. Disfruta de streaming HD gratis y calidad 4K VIP, sin anuncios y optimizado incluso para conexiones lentas. <strong>Un solo APK universal optimizado para el táctil del móvil normal, Android TV, TV Box, 64/32 bits y emuladores.</strong>
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#descargar" class="btn-green">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18l-5.4-5.6L8 11l4 4V3Zm-7 16h14v2H5v-2Z"/></svg>
+        Descargar APK Universal
+      </a>
+      <button class="btn-outline" onclick="irAlCreador()" type="button">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
+        Ver Creador
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <div class="stats">
+    <div class="stat">
+      <strong>HD Gratis</strong>
+      <span>Streaming sin costo</span>
+    </div>
+    <div class="stat">
+      <strong>4K VIP</strong>
+      <span>Ultra Alta Definición</span>
+    </div>
+    <div class="stat">
+      <strong>+25,000</strong>
+      <span>Proveedores / Torrents</span>
+    </div>
+    <div class="stat">
+      <strong>Universal</strong>
+      <span>Móvil táctil · TV · Emulador</span>
+    </div>
+  </div>
+
+  <!-- ================= CAPTURAS REALES DE LA APP (.webp) ================= -->
+  <section class="section" id="capturas">
+    <div class="section-title">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 14H3V5h18v12Z"/></svg>
+      <h2>Capturas reales de NEXUS OS</h2>
+    </div>
+
+    <div class="screens-grid">
+      <!-- Captura 1: Inicio -->
+      <div class="phone-frame" onclick="abrirLightbox('captura-inicio.webp', 'Inicio · Películas, Series y Seguir viendo')">
+        <div class="phone-screen">
+          <img src="captura-inicio.webp" alt="Captura de pantalla Inicio de NEXUS OS" loading="lazy">
+        </div>
+        <div class="phone-caption">
+          Inicio · Películas y Series
+          <span>Seguir viendo, estrenos y recomendaciones</span>
+        </div>
+      </div>
+
+      <!-- Captura 2: IPTV -->
+      <div class="phone-frame" onclick="abrirLightbox('captura-iptv.webp', 'IPTV · TV del Mundo y Países')">
+        <div class="phone-screen">
+          <img src="captura-iptv.webp" alt="Captura de pantalla IPTV de NEXUS OS" loading="lazy">
+        </div>
+        <div class="phone-caption">
+          IPTV · TV del Mundo
+          <span>153 de 11313 canales · Países en vivo</span>
+        </div>
+      </div>
+
+      <!-- Captura 3: Addons -->
+      <div class="phone-frame" onclick="abrirLightbox('captura-addons.webp', 'Addons y Extensiones · Stremio / Nuvio / Kodi')">
+        <div class="phone-screen">
+          <img src="captura-addons.webp" alt="Captura de pantalla Addons de NEXUS OS" loading="lazy">
+        </div>
+        <div class="phone-caption">
+          Addons y Extensiones
+          <span>80 instalados · Torrentio, Comet, CyberFlix</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA PREVIA INTERACTIVA ================= -->
+  <section class="section">
+    <div class="section-title">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 7.5L4 5.5 12 2l8 3.5-8 4Zm0 3.5-8-4v6l8 4 8-4v-6l-8 4Z"/></svg>
+      <h2>¿Qué puedes ver y descargar en NEXUS OS?</h2>
+    </div>
+
+    <div class="preview">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="cambiarTab('inicio', this)" type="button">Inicio / Películas</button>
+        <button class="tab-btn" onclick="cambiarTab('iptv', this)" type="button">IPTV / Países</button>
+        <button class="tab-btn" onclick="cambiarTab('addons', this)" type="button">Addons / Torrents</button>
+        <button class="tab-btn" onclick="cambiarTab('anime', this)" type="button">Anime y Manga</button>
+        <button class="tab-btn" onclick="cambiarTab('doramas', this)" type="button">Doramas</button>
+      </div>
+
+      <div class="pane-body">
+        <!-- Pane Inicio / Películas -->
+        <div class="pane active" id="pane-inicio">
+          <div class="pane-layout">
+            <div>
+              <h3>Películas, Series y Seguir viendo</h3>
+              <div class="pills">
+                <span class="pill">Streaming HD Gratis</span>
+                <span class="pill">4K VIP</span>
+                <span class="pill">Internacional · Todos los países</span>
+                <span class="pill">Seguir viendo</span>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-card"><strong>La Bola Negra</strong><span>★ 7.8 · 2026</span></div>
+                <div class="mini-card"><strong>Hope</strong><span>★ 6.9 · 2026</span></div>
+                <div class="mini-card"><strong>Godzilla Minus Zero</strong><span>★ 7.6 · 2026</span></div>
+                <div class="mini-card"><strong>You Can See Everything</strong><span>★ 7.9 · 2026</span></div>
+              </div>
+            </div>
+            <div class="pane-thumb" onclick="abrirLightbox('captura-inicio.webp', 'Inicio · NEXUS OS')">
+              <img src="captura-inicio.webp" alt="Vista Inicio" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane IPTV -->
+        <div class="pane" id="pane-iptv">
+          <div class="pane-layout">
+            <div>
+              <h3>IPTV Mundial, Deportes y TV en Vivo</h3>
+              <div class="pills">
+                <span class="pill">153 de 11313 canales probados</span>
+                <span class="pill">United States (2024)</span>
+                <span class="pill">India (817)</span>
+                <span class="pill">Russia (476)</span>
+                <span class="pill">Germany (401)</span>
+                <span class="pill">Spain (259)</span>
+                <span class="pill">Brazil (262)</span>
+                <span class="pill">Dominicana (250)</span>
+              </div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);">
+                Canales de TV internacionales en vivo, deportes, modo offline y optimización automática para redes lentas (50-100 KB/s).
+              </p>
+            </div>
+            <div class="pane-thumb" onclick="abrirLightbox('captura-iptv.webp', 'IPTV · TV del Mundo')">
+              <img src="captura-iptv.webp" alt="Vista IPTV" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane Addons / Torrents -->
+        <div class="pane" id="pane-addons">
+          <div class="pane-layout">
+            <div>
+              <h3>Addons, Torrents P2P y Extensiones (80 instalados)</h3>
+              <div class="pills">
+                <span class="pill">Stremio / Nuvio</span>
+                <span class="pill">Seanime</span>
+                <span class="pill">Mangayomi</span>
+                <span class="pill">CloudStream</span>
+                <span class="pill">Aniyomi</span>
+                <span class="pill">Kodi</span>
+                <span class="pill">Torrentio v0.0.15</span>
+                <span class="pill">Comet v2.0.0</span>
+                <span class="pill">CyberFlix v1.4.2</span>
+                <span class="pill">Seanime Extension v1.0.8</span>
+              </div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);">
+                Reproduce torrents mientras descargas o guárdalos offline. Instala addons por URL, verifica todos o busca repositorios de Kodi y Stremio.
+              </p>
+            </div>
+            <div class="pane-thumb" onclick="abrirLightbox('captura-addons.webp', 'Addons y Extensiones · NEXUS OS')">
+              <img src="captura-addons.webp" alt="Vista Addons" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane Anime -->
+        <div class="pane" id="pane-anime">
+          <div class="pane-layout">
+            <div>
+              <h3>Catálogo completo de Anime y Manga</h3>
+              <div class="pills">
+                <span class="pill">Anime nuevo 2026</span>
+                <span class="pill">Anime popular</span>
+                <span class="pill">En tendencia</span>
+                <span class="pill">Manga con caché offline</span>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-card"><strong>Black Clover</strong><span>★ 8.4 · HD / 4K VIP</span></div>
+                <div class="mini-card"><strong>Attack on Titan</strong><span>★ 8.4 · HD Gratis</span></div>
+                <div class="mini-card"><strong>Boku no Hero</strong><span>★ 8.3 · HD / 4K</span></div>
+                <div class="mini-card"><strong>One Punch Man</strong><span>★ 8.3 · HD</span></div>
+              </div>
+            </div>
+            <div class="pane-thumb" onclick="abrirLightbox('captura-anime.webp', 'Anime · NEXUS OS')">
+              <img
+                src="captura-anime.webp"
+                alt="Vista Anime"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='captura-inicio.webp';"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane Doramas -->
+        <div class="pane" id="pane-doramas">
+          <div class="pane-layout">
+            <div>
+              <h3>Doramas de Corea, China, Japón y Asia (12+ fuentes)</h3>
+              <div class="pills">
+                <span class="pill">DoramasLatinoX</span>
+                <span class="pill">DoramasPrime</span>
+                <span class="pill">K-Dramas / C-Dramas / J-Dramas</span>
+                <span class="pill">Kodi · Dramacool</span>
+                <span class="pill">MyDramaList & Catálogo Live</span>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-card"><strong>Running Man</strong><span>★ 8.1 · Audio Latino / Sub</span></div>
+                <div class="mini-card"><strong>Fool in Love</strong><span>★ 9.8 · HD</span></div>
+                <div class="mini-card"><strong>Kamen Rider</strong><span>★ 8.0 · HD / 4K</span></div>
+                <div class="mini-card"><strong>Eshref Tek</strong><span>★ 8.9 · 2026</span></div>
+              </div>
+            </div>
+            <div class="pane-thumb" onclick="abrirLightbox('captura-doramas.webp', 'Doramas · NEXUS OS')">
+              <img
+                src="captura-doramas.webp"
+                alt="Vista Doramas"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='captura-inicio.webp';"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DETALLES Y FUNCIONES ================= -->
+  <section class="section">
+    <div class="section-title">
+      <svg class="ico" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2Z"/></svg>
+      <h2>Todos los detalles y funciones</h2>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 14H3V5h18v12Z"/></svg>
+        <h3>Streaming HD Gratis y 4K VIP</h3>
+        <p>Todo el catálogo en streaming HD gratis, con opción de calidad 4K Ultra HD en perfiles VIP.</p>
+      </div>
+      <div class="feature">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2 14.5v-9l7 4.5-7 4.5Z"/></svg>
+        <h3>Anime y Manga</h3>
+        <p>Catálogo completo de anime nuevo, popular y en tendencia, más lector de manga con caché offline.</p>
+      </div>
+      <div class="feature">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.33-8.5C.8 9.3 2.7 5 6.5 5c2 0 3.5 1.2 4.5 2.8C12 6.2 13.5 5 15.5 5c3.8 0 5.7 4.3 3.83 7.5C19 16.65 12 21 12 21Z"/></svg>
+        <h3>Doramas de toda Asia</h3>
+        <p>12+ fuentes de doramas: DoramasLatinoX, DoramasPrime, Dramacool, K-Dramas, C-Dramas y J-Dramas.</p>
+      </div>
+      <div class="feature">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 4 8 9H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4l10 5V4Zm2 5v6a3 3 0 0 0 0-6Z"/></svg>
+        <h3>Películas y Series</h3>
+        <p>Múltiples servidores, catálogos de streaming, sección "Seguir viendo" y recomendaciones personalizadas.</p>
+      </div>
+      <div class="feature">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 15a5 5 0 1 1 5-5 5 5 0 0 1-5 5Z"/></svg>
+        <h3>Torrents P2P y Addons (80)</h3>
+        <p>Reproduce mientras descarga o guarda offline. Compatible con Torrentio, Comet, CyberFlix, Stremio, Kodi, CloudStream y +25,000 proveedores.</p>
+      </div>
+      <div class="feature">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9h2a7 7 0 0 1 7-7V3Zm0 4a5 5 0 0 0-5 5h2a3 3 0 0 1 3-3V7Zm0 10a7 7 0 0 0 7-7h-2a5 5 0 0 1-5 5v2Z"/></svg>
+        <h3>IPTV y Deportes en Vivo</h3>
+        <p>Más de 13,000 canales internacionales probados automáticamente, deportes en directo, modo offline y optimización para redes lentas (50-100 KB/s).</p>
+      </div>
+      <div class="feature">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8Z"/></svg>
+        <h3>Perfiles y Bloqueo Seguro</h3>
+        <p>Perfiles con foto por URL, bloqueo con patrón o huella para perfiles de adultos, insignias y temas personalizados.</p>
+      </div>
+      <div class="feature">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1 15h-2v-2h2v2Zm0-4h-2V7h2v6Zm4 4h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></svg>
+        <h3>APK Universal sin Anuncios</h3>
+        <p>100% libre de anuncios, interfaz adaptada al táctil del móvil y también al control remoto de Android TV / TV Box.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREADOR ================= -->
+  <section class="section" id="creador">
+    <div class="section-title">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5Z"/></svg>
+      <h2>Información del Creador</h2>
+    </div>
+
+    <div class="creator-box">
+      <div class="creator-head">
+        <!-- Foto real del creador: creador.webp -->
+        <a href="https://www.youtube.com/@InoelNexus?sub_confirmation=1" class="creator-avatar" title="Ver canal de YouTube de Inoel Nexus">
+          <img
+            id="creatorAvatarImg"
+            src="creador.webp"
+            alt="Creador de NEXUS OS · Inoel Nexus"
+            loading="eager"
+            onerror="cargarSiguienteAvatar(this)"
+          >
+          <svg id="creatorAvatarFallback" class="avatar-fallback" viewBox="0 0 24 24">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5Z"/>
+          </svg>
+          <span class="yt-mini-badge" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 2 12a29.4 29.4 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 22 12a29.4 29.4 0 0 0-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/></svg>
+          </span>
+        </a>
+
+        <div>
+          <h3>Inoel Nexus</h3>
+          <div class="handle">@inoel · Inoel Nexus</div>
+          <div class="sub">15 años · El verdadero creador · Idioma: ES</div>
+        </div>
+      </div>
+
+      <p class="creator-bio">
+        Creador independiente y desarrollador principal de <strong>NEXUS OS</strong>. Diseñó y programó esta aplicación desde cero para reunir anime, doramas, películas, series, torrents, IPTV y streaming HD gratis (con 4K VIP) en una sola plataforma rápida, sin anuncios, con APK Universal y optimizada para redes lentas.
+      </p>
+
+      <div class="creator-info-grid">
+        <div class="info-item">
+          <strong>Canal Oficial de YouTube</strong>
+          youtube.com/@InoelNexus
+        </div>
+        <div class="info-item">
+          <strong>Repositorio en GitHub</strong>
+          github.com/inoelnexus-oss/NEXUS-OS
+        </div>
+        <div class="info-item">
+          <strong>Proyecto</strong>
+          NEXUS OS (APK Universal)
+        </div>
+        <div class="info-item">
+          <strong>Soporte</strong>
+          Actualizaciones y parches rápidos
+        </div>
+      </div>
+
+      <div class="creator-btns">
+        <a href="https://www.youtube.com/@InoelNexus?sub_confirmation=1" class="btn-yt">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 2 12a29.4 29.4 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 22 12a29.4 29.4 0 0 0-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/></svg>
+          Suscribirse a @InoelNexus
+        </a>
+        <a href="https://www.youtube.com/results?search_query=Inoel+Nexus+NEXUS+OS" class="btn-yt-alt">
+          Buscar canal en YouTube
+        </a>
+        <a href="https://github.com/inoelnexus-oss/NEXUS-OS" class="btn-outline">
+          Ver Repositorio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESCARGA ÚNICA UNIVERSAL ================= -->
+  <section class="section" id="descargar">
+    <div class="section-title">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18l-5.4-5.6L8 11l4 4V3Zm-7 16h14v2H5v-2Z"/></svg>
+      <h2>Descargar NEXUS OS</h2>
+    </div>
+
+    <div class="download-single-wrap">
+      <div class="download-card-universal">
+        <img src="icono.webp" alt="Icono NEXUS OS" class="app-icon-lg">
+
+        <h3>NEXUS OS · APK Universal</h3>
+        <p>
+          Un solo archivo para todos los dispositivos. La misma aplicación está optimizada para el <strong>táctil del móvil normal</strong>, y también para <strong>Android TV, TV Box, 64 bits, 32 bits y emuladores de 64/32 bits</strong>, adaptando su interfaz automáticamente.
+        </p>
+
+        <a href="https://github.com/inoelnexus-oss/NEXUS-OS" class="btn-dl-main">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18l-5.4-5.6L8 11l4 4V3Zm-7 16h14v2H5v-2Z"/></svg>
+          Descargar APK Universal
+        </a>
+
+        <div class="download-note">
+          Incluye Anime, Doramas, Películas, Series, Torrents, IPTV, Streaming HD Gratis y 4K VIP
+        </div>
+      </div>
+    </div>
+
+    <!-- Compatibilidad Universal -->
+    <div class="compat-box">
+      <div class="compat-header">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
+        <h3>Compatibilidad del APK Universal</h3>
+        <span class="compat-badge">1 APK PARA TODO</span>
+      </div>
+      <div class="compat-grid">
+        <div class="compat-item">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
+          Móvil táctil normal
+        </div>
+        <div class="compat-item">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
+          Android TV / TV Box
+        </div>
+        <div class="compat-item">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
+          64 bits (ARM64 / x64)
+        </div>
+        <div class="compat-item">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
+          32 bits (ARM / x86)
+        </div>
+        <div class="compat-item">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
+          Emulador 64 bits
+        </div>
+        <div class="compat-item">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
+          Emulador 32 bits
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:14px;font-size:0.76rem;color:var(--text-secondary);text-align:center;">
+      Si el enlace de GitHub no abre desde tu red, visita el canal <a href="https://www.youtube.com/@InoelNexus?sub_confirmation=1" style="color:var(--neon-cyan);">youtube.com/@InoelNexus</a> o usa la búsqueda en YouTube para enlaces actualizados.
+    </p>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p><strong>NEXUS OS</strong> · Creado por <a href="https://www.youtube.com/@InoelNexus?sub_confirmation=1">Inoel Nexus (@InoelNexus)</a></p>
+    <p style="margin-top:6px;">APK Universal para móvil táctil, Android TV, TV Box, 32/64 bits y emuladores · Fines educativos y tecnológicos. © 2026</p>
+  </footer>
+
+  <!-- ================= NAV INFERIOR ================= -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3Z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#capturas" class="nav-item">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
+      <span>Capturas</span>
+    </a>
+    <a href="#descargar" class="nav-item">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18l-5.4-5.6L8 11l4 4V3Zm-7 16h14v2H5v-2Z"/></svg>
+      <span>Descargar</span>
+    </a>
+    <button class="nav-item" onclick="irAlCreador()" type="button">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5Z"/></svg>
+      <span>Creador</span>
+    </button>
+    <a href="https://www.youtube.com/@InoelNexus?sub_confirmation=1" class="nav-item">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 2 12a29.4 29.4 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 22 12a29.4 29.4 0 0 0-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/></svg>
+      <span>YouTube</span>
+    </a>
+  </nav>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" onclick="cerrarLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="cerrarLightbox()" type="button">✕</button>
+      <img id="lightboxImg" src="" alt="Captura ampliada de NEXUS OS">
+      <div class="lightbox-title" id="lightboxTitle"></div>
+    </div>
+  </div>
+
+  <script>
+    // Respaldo de foto del creador: primero creador.webp, luego YouTube y por último SVG
+    var avatarIntentos = [
+      'creador.webp',
+      'https://unavatar.io/youtube/@InoelNexus?fallback=false',
+      'https://unavatar.io/youtube/InoelNexus?fallback=false'
+    ];
+    var avatarIdx = 0;
+
+    function cargarSiguienteAvatar(img) {
+      avatarIdx++;
+      if (avatarIdx < avatarIntentos.length) {
+        img.src = avatarIntentos[avatarIdx];
+      } else {
+        img.style.display = 'none';
+        var fb = document.getElementById('creatorAvatarFallback');
+        if (fb) fb.style.display = 'block';
+      }
+    }
+
+    // Pestañas de vista previa
+    function cambiarTab(id, btn) {
+      var tabs = document.querySelectorAll('.tab-btn');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      btn.classList.add('active');
+
+      var panes = document.querySelectorAll('.pane');
+      for (var j = 0; j < panes.length; j++) panes[j].classList.remove('active');
+      var target = document.getElementById('pane-' + id);
+      if (target) target.classList.add('active');
+    }
+
+    // Ir al creador
+    function irAlCreador() {
+      var sec = document.getElementById('creador');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Lightbox para ver las capturas reales en grande
+    function abrirLightbox(src, titulo) {
+      var lb = document.getElementById('lightbox');
+      var img = document.getElementById('lightboxImg');
+      var t = document.getElementById('lightboxTitle');
+      img.src = src;
+      t.textContent = titulo || '';
+      lb.classList.add('show');
+    }
+
+    function cerrarLightbox(e) {
+      if (e && e.target !== e.currentTarget && e.target.className !== 'lightbox') return;
+      document.getElementById('lightbox').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
